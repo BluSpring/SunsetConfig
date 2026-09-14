@@ -85,6 +85,8 @@ class SunsetConfig private constructor(
             return value
         }
 
+        fun boolean(id: String, property: KMutableProperty<Boolean>, owner: Any? = null) = value(id, Codec.BOOL, property, owner)
+
         fun integer(id: String, property: KMutableProperty<Int>, owner: Any? = null) = value(id, Codec.INT, property, owner)
         fun integer(id: String, min: Int, max: Int, property: KMutableProperty<Int>, owner: Any? = null, step: Int = 1) = ranged(id, Codec.intRange(min, max), min, max, step, property, owner)
 
