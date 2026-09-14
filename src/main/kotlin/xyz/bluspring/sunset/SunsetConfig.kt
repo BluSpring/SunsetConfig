@@ -130,7 +130,7 @@ class SunsetConfig private constructor(
             return
 
         val serializer = this.serializer as Serializer<Any?>
-        CategorySerializer.encode(this.rootCategory, this.path, serializer)
+        CategorySerializer.decode(this.rootCategory, this.path, serializer)
     }
 
     fun save() {
@@ -138,7 +138,7 @@ class SunsetConfig private constructor(
             this.path.createParentDirectories()
 
         val serializer = this.serializer as Serializer<Any?>
-        CategorySerializer.decode(this.rootCategory, this.path, serializer)
+        CategorySerializer.encode(this.rootCategory, this.path, serializer)
     }
 
     fun <T> getConfigValueById(id: String): ConfigValue<T>? {
