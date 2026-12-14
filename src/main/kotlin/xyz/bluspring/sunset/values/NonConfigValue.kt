@@ -1,13 +1,13 @@
 package xyz.bluspring.sunset.values
 
-import com.mojang.serialization.Codec
+import xyz.bluspring.sunset.codec.UnitCodecHelper
 import kotlin.reflect.KType
 import kotlin.reflect.full.createType
 
 /**
  * Non-config value, may be used for adding more information within GUIs as you wish.
  */
-abstract class NonConfigValue(id: String) : ConfigValue<Unit>(id, Codec.unit(Unit), Unit) {
+abstract class NonConfigValue(id: String) : ConfigValue<Unit>(id, UnitCodecHelper.unitCodec(Unit), Unit) {
     override var value: Unit
         get() = Unit
         set(value) {}

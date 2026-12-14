@@ -20,7 +20,7 @@ allprojects {
     }
 
     group = "xyz.bluspring.sunset"
-    version = "1.3.3"
+    version = "1.3.4"
 
     java {
         withSourcesJar()
